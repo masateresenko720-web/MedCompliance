@@ -1,0 +1,464 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="MedCompliance.MainWindow"
+        Width="1250"
+        Height="800"
+        MinWidth="1000"
+        MinHeight="650"
+        Title="МедКомплаенс"
+        Background="#6EB1F8"
+        Foreground="#123D67"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Общие стили приложения -->
+
+    <Window.Styles>
+
+        <!-- Стиль обычных кнопок -->
+
+        <Style Selector="Button">
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="Foreground"
+                    Value="#104D84"/>
+
+            <Setter Property="FontSize"
+                    Value="15"/>
+
+            <Setter Property="Padding"
+                    Value="14,10"/>
+
+            <Setter Property="CornerRadius"
+                    Value="6"/>
+
+            <Setter Property="BorderThickness"
+                    Value="0"/>
+
+        </Style>
+
+        <!-- Стиль кнопок бокового меню -->
+
+        <Style Selector="Button.menu">
+
+            <Setter Property="Background"
+                    Value="Transparent"/>
+
+            <Setter Property="Foreground"
+                    Value="#303030"/>
+
+            <Setter Property="HorizontalAlignment"
+                    Value="Stretch"/>
+
+            <Setter Property="HorizontalContentAlignment"
+                    Value="Left"/>
+
+            <Setter Property="Padding"
+                    Value="15,13"/>
+
+            <Setter Property="FontSize"
+                    Value="15"/>
+
+            <Setter Property="CornerRadius"
+                    Value="7"/>
+
+        </Style>
+
+        <!-- Стиль активной кнопки -->
+
+        <Style Selector="Button.active">
+
+            <Setter Property="Background"
+                    Value="#EDF2F8"/>
+
+            <Setter Property="Foreground"
+                    Value="#104D84"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+        </Style>
+
+        <!-- Стиль основных кнопок -->
+
+        <Style Selector="Button.primary">
+
+            <Setter Property="Background"
+                    Value="#1987F5"/>
+
+            <Setter Property="Foreground"
+                    Value="White"/>
+
+            <Setter Property="FontWeight"
+                    Value="SemiBold"/>
+
+            <Setter Property="Padding"
+                    Value="18,12"/>
+
+        </Style>
+
+        <!-- Стиль полей ввода -->
+
+        <Style Selector="TextBox">
+
+            <Setter Property="Background"
+                    Value="White"/>
+
+            <Setter Property="Foreground"
+                    Value="#123D67"/>
+
+            <Setter Property="BorderBrush"
+                    Value="#8DBBDF"/>
+
+            <Setter Property="BorderThickness"
+                    Value="1"/>
+
+            <Setter Property="CornerRadius"
+                    Value="5"/>
+
+            <Setter Property="Padding"
+                    Value="12,10"/>
+
+        </Style>
+
+        <!-- Заголовки разделов -->
+
+        <Style Selector="TextBlock.heading">
+
+            <Setter Property="FontSize"
+                    Value="25"/>
+
+            <Setter Property="FontWeight"
+                    Value="Bold"/>
+
+            <Setter Property="Foreground"
+                    Value="#123D67"/>
+
+            <Setter Property="HorizontalAlignment"
+                    Value="Center"/>
+
+        </Style>
+
+    </Window.Styles>
+
+
+    <Grid>
+
+        <!-- ==================================== -->
+        <!-- ФОРМА АВТОРИЗАЦИИ -->
+        <!-- ==================================== -->
+
+        <Grid x:Name="LoginPanel"
+              Background="#6EB1F8"
+              IsVisible="True">
+
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="50">
+
+                <!-- Заголовок -->
+
+                <TextBlock Text="Вход в МедКомплаенс"
+                           FontSize="43"
+                           FontWeight="Bold"
+                           Foreground="#104D84"
+                           HorizontalAlignment="Center"/>
+
+                <!-- Светлая панель входа -->
+
+                <Border Background="#EBF4FF"
+                        Width="730"
+                        CornerRadius="25"
+                        Padding="155,60">
+
+                    <StackPanel Spacing="25">
+
+                        <!-- Поле логина -->
+
+                        <Grid ColumnDefinitions="55,*">
+
+                            <Border Grid.Column="0"
+                                    Background="#DCEEFF"
+                                    BorderBrush="#8DBBDF"
+                                    BorderThickness="1"
+                                    CornerRadius="5,0,0,5">
+
+                                <Viewbox Width="25"
+                                         Height="25">
+
+                                    <Path Stroke="#659AC5"
+                                          StrokeThickness="1.6"
+                                          Data="M 12,2
+                                                A 4,4 0 1 1 12,10
+                                                A 4,4 0 1 1 12,2
+                                                M 4,22
+                                                L 4,18
+                                                Q 4,13 12,13
+                                                Q 20,13 20,18
+                                                L 20,22"/>
+
+                                </Viewbox>
+
+                            </Border>
+
+                            <TextBox Grid.Column="1"
+                                     x:Name="LoginBox"
+                                    PlaceholderText="ЛОГИН"
+                                     Height="65"
+                                     FontSize="18"
+                                     VerticalContentAlignment="Center"
+                                     CornerRadius="0,5,5,0"
+                                     Background="#F3F8FF"/>
+
+                        </Grid>
+
+                        <!-- Поле пароля -->
+
+                        <Grid ColumnDefinitions="55,*">
+
+                            <Border Grid.Column="0"
+                                    Background="#DCEEFF"
+                                    BorderBrush="#8DBBDF"
+                                    BorderThickness="1"
+                                    CornerRadius="5,0,0,5">
+
+                                <Viewbox Width="25"
+                                         Height="25">
+
+                                    <Path Stroke="#659AC5"
+                                          StrokeThickness="1.6"
+                                          Data="M 5,10
+                                                L 19,10
+                                                L 19,22
+                                                L 5,22 Z
+                                                M 8,10
+                                                L 8,6
+                                                A 4,4 0 0 1 16,6
+                                                L 16,10"/>
+
+                                </Viewbox>
+
+                            </Border>
+
+                            <TextBox Grid.Column="1"
+                                     x:Name="PasswordBox"
+                                     PlaceholderText="ПАРОЛЬ"
+                                     PasswordChar="●"
+                                     Height="65"
+                                     FontSize="18"
+                                     VerticalContentAlignment="Center"
+                                     CornerRadius="0,5,5,0"
+                                     Background="#F3F8FF"/>
+
+                        </Grid>
+
+                        <!-- Кнопка входа -->
+
+                        <Button Content="ВОЙТИ"
+                                Height="65"
+                                Margin="0,25,0,0"
+                                HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                Background="White"
+                                Foreground="#397DB4"
+                                BorderBrush="#8DBBDF"
+                                BorderThickness="1"
+                                FontWeight="Bold"
+                                FontSize="21"
+                                Click="Login_Click"/>
+
+                        <!-- Восстановление пароля -->
+
+                        <Button Content="Забыли пароль?"
+                                Background="Transparent"
+                                Foreground="#397DB4"
+                                HorizontalAlignment="Right"
+                                FontSize="16"
+                                Padding="0"
+                                Click="ForgotPassword_Click"/>
+
+                        <!-- Сообщение об ошибке -->
+
+                        <TextBlock x:Name="LoginError"
+                                   Foreground="#B42323"
+                                   FontSize="15"
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Center"/>
+
+                    </StackPanel>
+
+                </Border>
+
+            </StackPanel>
+
+        </Grid>
+
+
+        <!-- ==================================== -->
+        <!-- ОСНОВНАЯ ЧАСТЬ ПРИЛОЖЕНИЯ -->
+        <!-- ==================================== -->
+
+        <Grid x:Name="MainPanel"
+              IsVisible="False"
+              ColumnDefinitions="215,*"
+              RowDefinitions="60,*">
+
+            <!-- Боковое меню -->
+
+            <Border Grid.Column="0"
+                    Grid.RowSpan="2"
+                    Background="White"
+                    BorderBrush="#E7E7E7"
+                    BorderThickness="0,0,1,0"
+                    Padding="13,28,13,20">
+
+                <DockPanel>
+
+                    <!-- Нижняя часть меню -->
+
+                    <StackPanel DockPanel.Dock="Bottom"
+                                Spacing="8">
+
+                        <Button Classes="menu"
+                                Content="Помощь"
+                                Click="Help_Click"/>
+
+                        <Button Classes="menu"
+                                Content="Выйти"
+                                Foreground="#C14141"
+                                Click="Logout_Click"/>
+
+                    </StackPanel>
+
+                    <!-- Основные разделы -->
+
+                    <StackPanel Spacing="7">
+
+                        <Button x:Name="HomeButton"
+                                Classes="menu active"
+                                Content="Главная"
+                                Click="Home_Click"/>
+
+                        <Button Classes="menu"
+                                Content="Организация"
+                                Click="Organization_Click"/>
+
+                        <Button Classes="menu"
+                                Content="Проверки"
+                                Click="Inspections_Click"/>
+
+                        <Button Classes="menu"
+                                Content="Требования"
+                                Click="Requirements_Click"/>
+
+                        <Button Classes="menu"
+                                Content="Документы"
+                                Click="Documents_Click"/>
+
+                        <Button Classes="menu"
+                                Content="ВКК"
+                                Click="Quality_Click"/>
+
+                        <Button Classes="menu"
+                                Content="Календарь"
+                                Click="Calendar_Click"/>
+
+                        <Separator Margin="5,15"/>
+
+                        <Button Classes="menu"
+                                Content="Настройки"
+                                Click="Settings_Click"/>
+
+                    </StackPanel>
+
+                </DockPanel>
+
+            </Border>
+
+
+            <!-- Верхняя панель -->
+
+            <Border Grid.Column="1"
+                    Grid.Row="0"
+                    Background="White"
+                    Padding="25,7">
+
+                <Grid ColumnDefinitions="*,Auto,Auto">
+
+                    <TextBlock Grid.Column="0"
+                               Text="МедКомплаенс"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="#104D84"
+                               VerticalAlignment="Center"/>
+
+                    <Button Grid.Column="1"
+                            Background="Transparent"
+                            ToolTip.Tip="Уведомления"
+                            Click="Notifications_Click">
+
+                        <Viewbox Width="24"
+                                 Height="24">
+
+                            <Path Stroke="#202020"
+                                  StrokeThickness="1.7"
+                                  Data="M 5,17
+                                        L 19,17
+                                        L 17,14
+                                        L 17,8
+                                        A 5,5 0 0 0 7,8
+                                        L 7,14 Z
+                                        M 10,20
+                                        Q 12,23 14,20"/>
+
+                        </Viewbox>
+
+                    </Button>
+
+                    <Button Grid.Column="2"
+                            Background="Transparent"
+                            ToolTip.Tip="Профиль"
+                            Click="Profile_Click">
+
+                        <Viewbox Width="26"
+                                 Height="26">
+
+                            <Path Stroke="#202020"
+                                  StrokeThickness="1.5"
+                                  Data="M 12,2
+                                        A 10,10 0 1 1 12,22
+                                        A 10,10 0 1 1 12,2
+                                        M 12,6
+                                        A 3,3 0 1 1 12,12
+                                        A 3,3 0 1 1 12,6
+                                        M 5,19
+                                        Q 12,10 19,19"/>
+
+                        </Viewbox>
+
+                    </Button>
+
+                </Grid>
+
+            </Border>
+
+
+            <!-- Рабочая область -->
+
+            <ScrollViewer Grid.Column="1"
+                          Grid.Row="1"
+                          Background="#6EB1F8"
+                          VerticalScrollBarVisibility="Auto">
+
+                <StackPanel x:Name="PageContent"
+                            Margin="30"
+                            Spacing="25"/>
+
+            </ScrollViewer>
+
+        </Grid>
+
+    </Grid>
+
+</Window>
